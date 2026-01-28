@@ -2,8 +2,10 @@ import pygame
 from player import Player
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
+from logger import log_event
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
+import sys
 
 
 def main():
@@ -44,6 +46,12 @@ def main():
         # player.update(dt)
 
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print("Gamer over!")
+                sys.exit()
 
         screen.fill("black")
 
